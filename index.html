@@ -467,12 +467,19 @@
                         files: [file]
                     }).catch(function(err) { console.log(err); });
                 } else {
-                    // Jika dibuka di laptop/browser yang tidak dukung share langsung, otomatis download gambar
-                    var link = document.createElement('a');
-                    link.download = 'skor-kuisinggris.png';
-                    link.href = canvas.toDataURL('image/png');
-                    link.click();
-                    alert('Kartu skor berhasil diunduh! Silakan bagikan gambar tersebut ke WhatsApp atau Instagram.');
+                    // Deteksi apakah dibuka dari aplikasi X / Twitter
+                    var isTwitter = /Twitter/i.test(navigator.userAgent || "");
+
+                    if (isTwitter) {
+                        alert('Browser aplikasi X tidak mendukung unduhan gambar. Ketuk ikon titik tiga (⋮) di pojok layar lalu pilih "Buka di Browser / Chrome" untuk mengunduh kartu skor.');
+                    } else {
+                        // Jika dibuka di laptop atau Chrome biasa, jalankan unduhan normal
+                        var link = document.createElement('a');
+                        link.download = 'skor-kuisinggris.png';
+                        link.href = canvas.toDataURL('image/png');
+                        link.click();
+                        alert('Kartu skor berhasil diunduh! Silakan bagikan gambar tersebut ke WhatsApp atau Instagram.');
+                    }
                 }
             }, 'image/png');
         }

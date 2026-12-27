@@ -382,32 +382,6 @@
         }
 
 
-        // Cek apakah dibuka dari dalam aplikasi X / Twitter
-        (function() {
-            var ua = navigator.userAgent || "";
-            var isTwitterApp = /Twitter/i.test(ua);
-
-            if (isTwitterApp) {
-                // Cari tombol berdasarkan teks atau fungsi onclick-nya
-                var semuaTombol = document.querySelectorAll('button');
-                semuaTombol.forEach(function(btn) {
-                    if (btn.textContent.includes('Buat & Kirim Gambar') || 
-                    (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes('bagikanSkor'))) {
-                        
-                        // Pilihan 1: Matikan tombol (disabled) & ubah teksnya
-                        btn.disabled = true;
-                        btn.style.opacity = '0.5';
-                        btn.style.cursor = 'not-allowed';
-                        btn.textContent = 'Buka di Chrome untuk Unduh Kartu';
-
-                        // Pilihan 2: Kalau mau disembunyikan total, hapus 4 baris di atas lalu pakai baris ini:
-                        // btn.style.display = 'none';
-                    }
-                });
-            }
-        })();
-
-
         function bagikanSkor() {
             var namaInput = document.getElementById('player-name').value.trim();
             var namaPemain = namaInput ? namaInput : "Peserta Kuis";

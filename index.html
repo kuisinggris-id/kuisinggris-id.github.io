@@ -388,94 +388,111 @@
         }
 
 
-        function bagikanSkor() {
-            var namaInput = document.getElementById('player-name').value.trim();
-            var namaPemain = namaInput ? namaInput : "Peserta Kuis";
-            var labels = { easy: "Level 1: Mudah", medium: "Level 2: Sedang", hard: "Level 3: Sulit" };
-            var namaLevel = labels[currentLevel];
-            var predikat = getPredikat(score);
+      var fileKartuSiap = null; // Menyimpan file gambar yang sudah jadi
 
-            // Buat kanvas gambar ukuran kartu Story/Feed (800 x 800 px)
-            var canvas = document.createElement('canvas');
-            canvas.width = 800;
-            canvas.height = 800;
-            var ctx = canvas.getContext('2d');
+// Langkah 1: Fungsi untuk membuat gambar (dipanggil saat tombol pertama diklik)
+function bagikanSkor() {
+    var namaInput = document.getElementById('player-name').value.trim();
+    var namaPemain = namaInput ? namaInput : "Peserta Kuis";
+    var labels = { easy: "Level 1: Mudah", medium: "Level 2: Sedang", hard: "Level 3: Sulit" };
+    var namaLevel = labels[currentLevel];
+    var predikat = getPredikat(score);
 
-            // Latar belakang gradasi biru modern
-            var grad = ctx.createLinearGradient(0, 0, 800, 800);
-            grad.addColorStop(0, '#1e3a8a');
-            grad.addColorStop(1, '#2563eb');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, 800, 800);
+    var canvas = document.createElement('canvas');
+    canvas.width = 800;
+    canvas.height = 800;
+    var ctx = canvas.getContext('2d');
 
-            // Bingkai kartu putih di tengah
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.roundRect(60, 60, 680, 680, 32);
-            ctx.fill();
+    // --- Desain Kanvas (Sama seperti punyamu) ---
+    var grad = ctx.createLinearGradient(0, 0, 800, 800);
+    grad.addColorStop(0, '#1e3a8a');
+    grad.addColorStop(1, '#2563eb');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 800, 800);
 
-            // Judul Brand di Atas
-            ctx.fillStyle = '#2563eb';
-            ctx.font = 'bold 34px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('KuisInggris.id', 400, 145);
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.roundRect(60, 60, 680, 680, 32);
+    ctx.fill();
 
-            // Badge Level
-            ctx.fillStyle = '#eff6ff';
-            ctx.beginPath();
-            ctx.roundRect(240, 175, 320, 44, 22);
-            ctx.fill();
-            ctx.fillStyle = '#1d4ed8';
-            ctx.font = 'bold 22px sans-serif';
-            ctx.fillText(namaLevel, 400, 204);
+    ctx.fillStyle = '#2563eb';
+    ctx.font = 'bold 34px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('KuisInggris.id', 400, 145);
 
-            // Nama Pengguna
-            ctx.fillStyle = '#64748b';
-            ctx.font = '24px sans-serif';
-            ctx.fillText('Sertifikat Skor Untuk:', 400, 285);
+    ctx.fillStyle = '#eff6ff';
+    ctx.beginPath();
+    ctx.roundRect(240, 175, 320, 44, 22);
+    ctx.fill();
+    ctx.fillStyle = '#1d4ed8';
+    ctx.font = 'bold 22px sans-serif';
+    ctx.fillText(namaLevel, 400, 204);
 
-            ctx.fillStyle = '#0f172a';
-            ctx.font = 'bold 42px sans-serif';
-            ctx.fillText(namaPemain, 400, 340);
+    ctx.fillStyle = '#64748b';
+    ctx.font = '24px sans-serif';
+    ctx.fillText('Sertifikat Skor Untuk:', 400, 285);
 
-            // Angka Skor Besar
-            ctx.fillStyle = '#2563eb';
-            ctx.font = 'bold 150px sans-serif';
-            ctx.fillText(score, 400, 505);
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 42px sans-serif';
+    ctx.fillText(namaPemain, 400, 340);
 
-            // Predikat
-            ctx.fillStyle = '#059669';
-            ctx.font = 'bold 30px sans-serif';
-            ctx.fillText(predikat, 400, 565);
+    ctx.fillStyle = '#2563eb';
+    ctx.font = 'bold 150px sans-serif';
+    ctx.fillText(score, 400, 505);
 
-            // Alamat Website di Bawah (Watermark Promosi)
-            ctx.fillStyle = '#f1f5f9';
-            ctx.fillRect(60, 635, 680, 75);
-            ctx.fillStyle = '#334155';
-            ctx.font = 'bold 24px sans-serif';
-            ctx.fillText('Ayo tantang skormu di: KuisInggris-id.github.io', 400, 680);
+    ctx.fillStyle = '#059669';
+    ctx.font = 'bold 30px sans-serif';
+    ctx.fillText(predikat, 400, 565);
 
-            // Ubah kanvas menjadi file gambar PNG & bagikan
-            canvas.toBlob(function(blob) {
-                var file = new File([blob], 'skor-kuisinggris.png', { type: 'image/png' });
-                var teksShare = 'Saya dapat skor ' + score + ' (' + predikat + ') di ' + namaLevel + '! Berani kalahkan skor saya?\n\nMain gratis di:\nhttps://kuisinggris-id.github.io';
+    ctx.fillStyle = '#f1f5f9';
+    ctx.fillRect(60, 635, 680, 75);
+    ctx.fillStyle = '#334155';
+    ctx.font = 'bold 24px sans-serif';
+    ctx.fillText('Ayo tantang skormu di: KuisInggris-id.github.io', 400, 680);
 
-                if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                    navigator.share({
-                        title: 'Skor KuisInggris.id',
-                        text: teksShare,
-                        files: [file]
-                    }).catch(function(err) { console.log(err); });
-                } else {
-                    // Jika dibuka di laptop/browser yang tidak dukung share langsung, otomatis download gambar
-                    var link = document.createElement('a');
-                    link.download = 'skor-kuisinggris.png';
-                    link.href = canvas.toDataURL('image/png');
-                    link.click();
-                    alert('Kartu skor berhasil diunduh! Silakan bagikan gambar tersebut ke WhatsApp atau Instagram.');
-                }
-            }, 'image/png');
+    // Ubah ke Blob sekali saja dan simpan ke variabel global
+    canvas.toBlob(function(blob) {
+        fileKartuSiap = new File([blob], 'skor-kuisinggris.png', { type: 'image/png' });
+        
+        // Tampilkan gambar pratinjau + tombol "Kirim / Bagikan Sekarang"
+        var previewBox = document.getElementById('preview-kartu-skor');
+        if (!previewBox) {
+            previewBox = document.createElement('div');
+            previewBox.id = 'preview-kartu-skor';
+            previewBox.style.marginTop = '16px';
+            previewBox.style.textAlign = 'center';
+            document.getElementById('player-name').parentNode.appendChild(previewBox);
         }
+
+        var blobUrl = URL.createObjectURL(blob);
+        previewBox.innerHTML = 
+            '<img src="' + blobUrl + '" style="width: 100%; max-width: 280px; border-radius: 12px; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);"><br>' +
+            '<button onclick="eksekusiShare()" style="background: #059669; color: white; border: none; padding: 12px 20px; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer;">📤 Kirim Gambar Sekarang</button>';
+    }, 'image/png');
+}
+
+// Langkah 2: Langsung eksekusi share tanpa jeda kanvas (Dijamin lolos blokir browser)
+function eksekusiShare() {
+    if (!fileKartuSiap) return;
+
+    var labels = { easy: "Level 1: Mudah", medium: "Level 2: Sedang", hard: "Level 3: Sulit" };
+    var namaLevel = labels[currentLevel];
+    var predikat = getPredikat(score);
+    var teksShare = 'Saya dapat skor ' + score + ' (' + predikat + ') di ' + namaLevel + '! Berani kalahkan skor saya?\n\nMain gratis di:\nhttps://github.io';
+
+    if (navigator.canShare && navigator.canShare({ files: [fileKartuSiap] })) {
+        navigator.share({
+            title: 'Skor KuisInggris.id',
+            text: teksShare,
+            files: [fileKartuSiap]
+        }).catch(function(err) {
+            console.log(err);
+        });
+    } else {
+        alert('Browser ini tidak mendukung fitur kirim gambar langsung. Silakan buka di Chrome atau Screenshot kartu di atas.');
+    }
+}
+
 
         function goHome() {
             document.getElementById('quiz-box').style.display = 'none';

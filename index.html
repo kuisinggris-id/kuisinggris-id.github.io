@@ -478,20 +478,34 @@ function eksekusiShare() {
     var labels = { easy: "Level 1: Mudah", medium: "Level 2: Sedang", hard: "Level 3: Sulit" };
     var namaLevel = labels[currentLevel];
     var predikat = getPredikat(score);
-    var teksShare = 'Saya dapat skor ' + score + ' (' + predikat + ') di ' + namaLevel + '! Berani kalahkan skor saya?\n\nMain gratis di:\nhttps://github.io';
+    var teksShare = 'Saya dapat skor ' + score + ' (' + predikat + ') di ' + namaLevel + '! Berani kalahkan skor saya?\n\nMain gratis di:';
+    var urlWeb = 'https://github.io';
 
+    // 1. Jika browser mendukung kirim FILE GAMBAR (Chrome / Safari HP)
     if (navigator.canShare && navigator.canShare({ files: [fileKartuSiap] })) {
         navigator.share({
             title: 'Skor KuisInggris.id',
-            text: teksShare,
+            text: teksShare + '\n' + urlWeb,
             files: [fileKartuSiap]
-        }).catch(function(err) {
-            console.log(err);
-        });
+        }).catch(function(err) { console.log(err); });
+
+    // 2. Jika di X / Twitter WebView (Hanya dukung kirim TEKS & LINK)
+    } else if (navigator.share) {
+        navigator.share({
+            title: 'Skor KuisInggris.id',
+            text: teksShare,
+            url: urlWeb
+        }).catch(function(err) { console.log(err); });
+
+    // 3. Jika dibuka di Laptop / Desktop (Langsung download gambar)
     } else {
-        alert('Browser ini tidak mendukung fitur kirim gambar langsung. Silakan buka di Chrome atau Screenshot kartu di atas.');
+        var link = document.createElement('a');
+        link.download = 'skor-kuisinggris.png';
+        link.href = URL.createObjectURL(fileKartuSiap);
+        link.click();
     }
 }
+
 
 
         function goHome() {

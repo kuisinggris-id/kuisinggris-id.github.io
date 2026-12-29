@@ -328,7 +328,7 @@ ctx.font = 'bold 24px sans-serif';
 ctx.fillText('Ayo tantang skormu di: KuisInggris-id.github.io', 400, 680);
 canvas.toBlob(function(blob) {
 var file = new File([blob], 'skor-kuisinggris.png', { type: 'image/png' });
-var teksShare = 'Saya dapat skor ' + score + ' (' + predikat + ') di ' + namaLevel + '! Berani kalahkan skor saya?\n\nMain gratis di:\ngithub.io';
+var teksShare = 'Saya dapat skor ' + score + ' (' + predikat + ') di ' + namaLevel + '! Berani kalahkan skor saya?\n\nMain gratis di:\nkuisinggris-id.github.io';
 if (navigator.canShare && navigator.canShare({ files: [file] })) {
 navigator.share({
 title: 'Skor KuisInggris.id',

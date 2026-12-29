@@ -162,3 +162,128 @@ footer { background: var(--card); border-top: 3px solid var(--border-color); pad
 .footer-links { margin-bottom: 0.6rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 1.2rem; }
 .footer-links a { color: var(--muted); text-decoration: none; font-weight: 800; }
 .footer-links a:hover { color: var(--primary); text-decoration: underline; }
+
+/* =========================================================
+   GAYA HALAMAN ARTIKEL & MATERI (materi.html, tentang, dll)
+   ========================================================= */
+
+/* Bungkus setiap bagian materi menjadi kartu putih 3D */
+main article, main section, .content-card {
+    background: var(--card);
+    border: 2px solid var(--border-color);
+    border-bottom: 6px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-bottom: 1.8rem;
+}
+
+/* Heading di dalam halaman materi */
+main h1 {
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.25;
+    margin-bottom: 0.6rem;
+}
+
+main h2 {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: var(--primary);
+    margin-top: 1.8rem;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px dashed #e2e8f0;
+}
+
+main h3 {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-top: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Paragraf & List agar nyaman dibaca (tidak terlalu tebal) */
+main p {
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 1rem;
+    line-height: 1.65;
+}
+
+main ul, main ol {
+    margin-left: 1.3rem;
+    margin-bottom: 1.2rem;
+    color: #334155;
+    font-weight: 600;
+}
+
+main li {
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+}
+
+/* Tombol CTA di dalam materi ("Uji di Kuis Sekarang ->") */
+main a[href="index.html"] {
+    display: inline-block;
+    background: var(--primary);
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 800;
+    padding: 0.65rem 1.2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 0 var(--primary-shadow);
+    margin: 0.5rem 0 1.2rem;
+    transition: transform 0.1s;
+}
+
+main a[href="index.html"]:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+/* Tabel Kosakata Rapi & Responsif di HP */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0 1.5rem;
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid var(--border-color);
+    font-size: 0.9rem;
+}
+
+th {
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-weight: 900;
+    text-align: left;
+    padding: 0.75rem 0.65rem;
+    border-bottom: 2px solid #bfdbfe;
+}
+
+td {
+    padding: 0.7rem 0.65rem;
+    border-bottom: 1px solid #f1f5f9;
+    font-weight: 600;
+    color: #1e293b;
+    vertical-align: top;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+/* Penyesuaian tabel di layar HP kecil agar tidak sempit */
+@media (max-width: 480px) {
+    th, td {
+        padding: 0.6rem 0.5rem;
+        font-size: 0.84rem;
+    }
+}

@@ -215,7 +215,7 @@ main article h1, .content-card h1 {
 main article h2, .content-card h2 {
     font-size: 1.35rem;
     font-weight: 900;
-    color: var(--primary);
+    color: #0f172a; /* Ubah dari var(--primary) menjadi hitam gelap */
     margin-top: 1.8rem;
     margin-bottom: 0.8rem;
     padding-bottom: 0.4rem;

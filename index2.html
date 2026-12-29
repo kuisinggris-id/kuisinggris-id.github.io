@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <script async src="https://googletagmanager.com"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+   
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>KuisInggris.id - Kuis & Materi Bahasa Inggris Interaktif</title>
+    <meta name="description" content="Belajar Bahasa Inggris interaktif lewat kuis kosakata dan tata bahasa mulai dari Level Mudah hingga Sulit.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+
+    <!-- Font Nunito yang tebal, bulat, dan bergaya game edukasi -->
+    <link href="https://googleapis.com" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-shadow: #1d4ed8;
+            --easy: #22c55e;
+            --easy-shadow: #15803d;
+            --medium: #f59e0b;
+            --medium-shadow: #b45309;
+            --hard: #8b5cf6;
+            --hard-shadow: #6d28d9;
+            --bg: #fefce8; /* Krem hangat yang nyaman & ceria */
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', system-ui, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; line-height: 1.6; }
+
+        /* Navigasi Atas */
+        header { background: var(--card); border-bottom: 3px solid var(--border-color); padding: 0.9rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+        .logo { font-size: 1.4rem; font-weight: 900; color: var(--primary); text-decoration: none; letter-spacing: -0.5px; }
+        nav { display: flex; align-items: center; }
+        nav a { color: var(--text); text-decoration: none; font-weight: 800; font-size: 0.95rem; margin-left: 1.2rem; transition: color 0.2s; }
+        nav a:hover { color: var(--primary); }
+
+        #sound-toggle {
+            margin-left: 1rem;
+            padding: 0.35rem 0.85rem;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            border-bottom: 4px solid #cbd5e1;
+            background: #f8fafc;
+            color: var(--text);
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 0.85rem;
+            transition: all 0.1s;
+        }
+        #sound-toggle:active { transform: translateY(2px); border-bottom-width: 2px; }
+
+        /* Kontainer Utama */
+        main { flex: 1; max-width: 820px; width: 92%; margin: 2rem auto; }
+
+        /* Halaman Beranda - Pilihan Level */
+        .hero { text-align: center; margin-bottom: 2.2rem; }
+        .hero h1 { font-size: 2.1rem; font-weight: 900; margin-bottom: 0.5rem; color: #0f172a; }
+        .hero p { color: var(--muted); font-size: 1.05rem; font-weight: 700; }
+
+        .level-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.3rem; margin-top: 1.5rem; }
+        .level-card { background: var(--card); border: 2px solid var(--border-color); border-bottom: 6px solid #cbd5e1; border-radius: 20px; padding: 1.6rem; text-align: center; cursor: pointer; transition: transform 0.15s, border-color 0.2s; }
+        .level-card:hover { transform: translateY(-4px); }
+        
+        .level-card.easy:hover { border-color: var(--easy); border-bottom-color: var(--easy-shadow); }
+        .level-card.medium:hover { border-color: var(--medium); border-bottom-color: var(--medium-shadow); }
+        .level-card.hard:hover { border-color: var(--hard); border-bottom-color: var(--hard-shadow); }
+
+        .badge { display: inline-block; padding: 0.3rem 0.9rem; border-radius: 10px; font-size: 0.8rem; font-weight: 900; color: white; margin-bottom: 0.8rem; letter-spacing: 0.5px; }
+        .bg-easy { background: var(--easy); }
+        .bg-medium { background: var(--medium); }
+        .bg-hard { background: var(--hard); }
+
+        .level-card h2 { font-size: 1.3rem; font-weight: 900; margin-bottom: 0.4rem; }
+        .level-card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 1.4rem; font-weight: 700; }
+        
+        /* Tombol 3D Tactile ala Game */
+        .btn-play { display: inline-block; width: 100%; padding: 0.75rem; border-radius: 14px; border: none; font-weight: 900; font-size: 0.98rem; color: white; cursor: pointer; transition: all 0.1s; text-transform: uppercase; letter-spacing: 0.5px; }
+        .btn-play.bg-easy { box-shadow: 0 4px 0 var(--easy-shadow); }
+        .btn-play.bg-medium { box-shadow: 0 4px 0 var(--medium-shadow); }
+        .btn-play.bg-hard { box-shadow: 0 4px 0 var(--hard-shadow); }
+        .btn-play:active { transform: translateY(4px); box-shadow: none !important; }
+
+        /* Area Kuis */
+        #quiz-box, #result-box { display: none; background: var(--card); padding: 2rem; border-radius: 22px; border: 2px solid var(--border-color); border-bottom: 6px solid #cbd5e1; }
+        .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 0.9rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; color: var(--muted); }
+        .question-text { 
+            font-size: 1.4rem; font-weight: 900; 
+            margin-bottom: 1.5rem; 
+            color: #0f172a;
+            white-space: pre-line;
+        }
+        .options-list { display: grid; gap: 0.9rem; }
+        .option-btn { padding: 1rem 1.2rem; text-align: left; background: #ffffff; border: 2px solid #cbd5e1; border-bottom: 5px solid #cbd5e1; border-radius: 14px; font-size: 1.05rem; font-weight: 800; color: var(--text); cursor: pointer; transition: all 0.1s; }
+        .option-btn:hover { background: #f8fafc; border-color: #94a3b8; }
+        .option-btn:active { transform: translateY(3px); border-bottom-width: 2px; }
+        .option-btn.correct { background: #dcfce7; border-color: #22c55e; border-bottom-color: #15803d; color: #14532d; }
+        .option-btn.wrong { background: #fee2e2; border-color: #ef4444; border-bottom-color: #b91c1c; color: #7f1d1d; }
+
+        .btn-back { background: #f1f5f9; border: 2px solid #cbd5e1; border-bottom: 4px solid #cbd5e1; padding: 0.4rem 0.95rem; border-radius: 10px; cursor: pointer; font-weight: 800; color: var(--text); transition: all 0.1s; }
+        .btn-back:active { transform: translateY(2px); border-bottom-width: 2px; }
+
+        /* Cuplikan Artikel SEO di Bawah */
+        .seo-preview { margin-top: 3.5rem; padding-top: 2rem; border-top: 2px solid #e2e8f0; }
+        .seo-preview h3 { font-size: 1.25rem; font-weight: 900; margin-bottom: 1rem; color: #0f172a; }
+        .article-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+        .article-item { background: var(--card); padding: 1.3rem; border-radius: 18px; border: 2px solid var(--border-color); border-bottom: 5px solid #cbd5e1; text-decoration: none; color: inherit; transition: transform 0.15s, border-color 0.2s; }
+        .article-item:hover { border-color: var(--primary); border-bottom-color: var(--primary-shadow); transform: translateY(-2px); }
+        .article-item h4 { color: var(--primary); font-weight: 900; margin-bottom: 0.4rem; font-size: 1.05rem; }
+        .article-item p { font-size: 0.88rem; color: var(--muted); font-weight: 700; }
+
+        /* Footer */
+        footer { background: var(--card); border-top: 3px solid var(--border-color); padding: 1.5rem 5%; text-align: center; margin-top: 3rem; font-size: 0.88rem; color: var(--muted); font-weight: 700; }
+        .footer-links { margin-bottom: 0.6rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 1.2rem; }
+        .footer-links a { color: var(--muted); text-decoration: none; font-weight: 800; }
+        .footer-links a:hover { color: var(--primary); text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi Atas -->
+    <header>
+        <a href="index.html" class="logo">🎮 KuisInggris.id</a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="materi.html">Materi</a>
+            <button type="button" id="sound-toggle" onclick="toggleSound()">🔊 Suara: ON</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1. Tampilan Awal: Pilihan Level -->
+        <section id="home-screen">
+            <div class="hero">
+                <h1>Asah Bahasa Inggrismu Sekarang! ⚡</h1>
+                <p>Pilih level di bawah ini dan langsung mulai tantangan kosakata & grammar tanpa perlu daftar.</p>
+            </div>
+
+            <div class="level-grid">
+                <!-- Level 1 -->
+                <div class="level-card easy" onclick="startQuiz('easy')">
+                    <span class="badge bg-easy">LEVEL 1</span>
+                    <h2>Mudah (Beginner)</h2>
+                    <p>Kosakata dasar, warna, sapaan, dan benda di sekitar kita.</p>
+                    <button class="btn-play bg-easy">Mulai Level 1 🚀</button>
+                </div>
+
+                <!-- Level 2 -->
+                <div class="level-card medium" onclick="startQuiz('medium')">
+                    <span class="badge bg-medium">LEVEL 2</span>
+                    <h2>Sedang (Intermediate)</h2>
+                    <p>Kalimat pendek sehari-hari, to be (am/is/are), dan percakapan dasar.</p>
+                    <button class="btn-play bg-medium">Mulai Level 2 🔥</button>
+                </div>
+
+                <!-- Level 3 -->
+                        <p>Pelajari pola waktu dan contoh kalimat sederhana untuk pemula.</p>
+                    </a>
+                    <a href="materi.html#kosakata" class="article-item">
+                        <h4>500 Kosakata Harian</h4>
+                        <p>Kumpulan kata kerja dan kata benda yang sering dipakai sehari-hari.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Tampilan Permainan Kuis -->
+        <section id="quiz-box">
+            <div class="quiz-header">
+                <button class="btn-back" onclick="goHome()">← Ganti Level</button>
+                <span id="level-label">Level 1: Mudah</span>
+                <span id="progress-text">Soal 1/5</span>
+            </div>
+            <div class="question-text" id="question-text" translate="no">Memuat soal...</div>
+            <div class="options-list" id="options-list" translate="no"></div>
+        </section>
+
+        <!-- 3. Tampilan Hasil Skor + Fitur Share Gambar -->
+        <section id="result-box" style="text-align: center;">
+            <h2 style="font-size: 1.9rem; font-weight: 900; margin-bottom: 0.3rem;">Kuis Selesai! 🎉</h2>
+            <p style="color: var(--muted); font-weight: 700; margin-bottom: 1rem;">Skor akhir kamu pada level ini:</p>
+            <div id="final-score" style="font-size: 3.5rem; font-weight: 900; color: var(--primary); line-height: 1.1;">100</div>
+            <div id="score-title" style="font-weight: 800; color: #16a34a; margin: 0.5rem 0 1.5rem; font-size: 1.15rem;">Master Bahasa Inggris 🏆</div>
+
+            <div style="display: flex; justify-content: center; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                <button type="button" class="btn-play" style="background: var(--primary); box-shadow: 0 4px 0 var(--primary-shadow); width: auto; padding: 0.75rem 1.5rem;" onclick="goHome()">Pilih Level Lain</button>
+                <button type="button" id="btn-toggle-share" onclick="toggleShareBox()" title="Bagikan Kartu Skor" style="background: #f1f5f9; color: #1e293b; border: 2px solid #cbd5e1; border-bottom: 4px solid #cbd5e1; padding: 0.7rem 1.2rem; border-radius: 14px; font-weight: 800; cursor: pointer; font-size: 0.95rem;">📤 Bagikan</button>
+            </div>
+
+            <div id="share-collapse-box" style="display: none; background: #fefce8; border: 2px solid #fde047; padding: 1.2rem; border-radius: 18px; max-width: 340px; margin: 1rem auto 0;">
+                <label for="player-name" style="display: block; font-size: 0.9rem; font-weight: 800; margin-bottom: 0.5rem; color: #1e293b;">Ketik namamu untuk kartu skor:</label>
+                <input type="text" id="player-name" placeholder="Nama kamu..." maxlength="25" style="width: 100%; padding: 0.65rem; border: 2px solid #cbd5e1; border-radius: 12px; font-size: 0.95rem; font-weight: 700; text-align: center; margin-bottom: 0.8rem;">
+                <button type="button" class="btn-play bg-easy" style="font-size: 0.92rem; padding: 0.7rem;" onclick="bagikanSkor()">Buat & Kirim Gambar 🚀</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="materi.html">Materi & Kosakata</a>
+            <a href="tentang.html">Tentang Kami</a>
+            <a href="kontak.html">Kontak</a>
+            <a href="privasi.html">Kebijakan Privasi</a>
+        </div>
+        <p>&copy; 2026 KuisInggris.id — Belajar Bahasa Inggris Gratis & Interaktif ⚡</p>
+    </footer>
+
+    <script src="data/easy.js"></script>
+    <script src="data/medium.js"></script>
+    <script src="data/hard.js"></script>
+
+    <script>
+        var quizData = {
+            easy: soalEasy,
+            medium: soalMedium,
+            hard: soalHard
+        };
+
+        var currentLevel = 'easy';
+        var activeQuestions = [];
+        var currentIndex = 0;
+        var score = 0;
+        var canAnswer = true;
+        var isSoundOn = true;
+        var audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                var AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSound() {
+            isSoundOn = !isSoundOn;
+            var btn = document.getElementById('sound-toggle');
+            btn.innerText = isSoundOn ? "🔊 Suara: ON" : "🔇 Suara: OFF";
+        }
+
+        function playTone(freq, type, startTime, duration) {
+            if (!isSoundOn) return;
+            initAudio();
+            var osc = audioCtx.createOscillator();
+            var gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, startTime);
+            gain.gain.setValueAtTime(0.15, startTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(startTime);
+            osc.stop(startTime + duration);
+        }
+
+        function playSound(effect) {
+            if (!isSoundOn) return;
+            initAudio();
+            var now = audioCtx.currentTime;
+
+            if (effect === 'correct') {
+                playTone(1046.50, 'triangle', now, 0.08);
+                playTone(1318.51, 'triangle', now + 0.06, 0.08);
+                playTone(1567.98, 'sine', now + 0.12, 0.25);
+            } else if (effect === 'wrong') {
+                playTone(190, 'sawtooth', now, 0.15);
+                playTone(140, 'sawtooth', now + 0.12, 0.28);
+                playTone(95, 'triangle', now + 0.12, 0.32);
+            } else if (effect === 'finish') {
+                playTone(523.25, 'triangle', now, 0.14);
+                playTone(523.25, 'triangle', now + 0.14, 0.14);
+                playTone(523.25, 'triangle', now + 0.28, 0.14);
+                playTone(659.25, 'triangle', now + 0.42, 0.22);
+                playTone(587.33, 'triangle', now + 0.64, 0.18);
+                playTone(659.25, 'triangle', now + 0.82, 0.18);
+                playTone(783.99, 'triangle', now + 1.00, 0.65);
+                playTone(1046.50, 'sine', now + 1.00, 0.75);
+                playTone(659.25, 'sine', now + 1.00, 0.65);
+            }
+        }
+
+        function acakDanAmbilSoal(bankSoal, jumlah) {
+            var salinan = bankSoal.slice();
+            for (var i = salinan.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var temp = salinan[i];
+                salinan[i] = salinan[j];
+                salinan[j] = temp;
+            }
+            return salinan.slice(0, jumlah);
+        }
+
+        function startQuiz(level) {
+            initAudio();
+            currentLevel = level;
+            activeQuestions = acakDanAmbilSoal(quizData[level], 10);
+            currentIndex = 0;
+            score = 0;
+            var labels = { easy: "Level 1: Mudah", medium: "Level 2: Sedang", hard: "Level 3: Sulit" };
+            document.getElementById('level-label').innerText = labels[level];
+            document.getElementById('home-screen').style.display = 'none';
+            document.getElementById('result-box').style.display = 'none';
+            document.getElementById('quiz-box').style.display = 'block';
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            canAnswer = true;
+            var currentQ = activeQuestions[currentIndex];
+            document.getElementById('progress-text').innerText = "Soal " + (currentIndex + 1) + "/" + activeQuestions.length;
+            document.getElementById('question-text').innerText = currentQ.q;
+            var optionsList = document.getElementById('options-list');
+            optionsList.innerHTML = '';
+            for (var i = 0; i < currentQ.options.length; i++) {
+                (function(idx) {
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'option-btn';
+                    btn.innerText = currentQ.options[idx];
+                    btn.onclick = function() { checkAnswer(idx, btn); };
+                    optionsList.appendChild(btn);
+                })(i);
+            }
+        }
+
+        function checkAnswer(selectedIndex, btnElement) {
+            if (!canAnswer) return;
+            canAnswer = false;
+            var correctIndex = activeQuestions[currentIndex].answer;
+            var allBtns = document.querySelectorAll('.option-btn');
+            if (selectedIndex === correctIndex) {
+                btnElement.classList.add('correct');
+                score += 10;
+                playSound('correct');
+            } else {
+                btnElement.classList.add('wrong');
+                allBtns[correctIndex].classList.add('correct');
+                playSound('wrong');
+            }
+            setTimeout(function() {
+                currentIndex++;
+                if (currentIndex < activeQuestions.length) {
+                    loadQuestion();
+                } else {
+                    showResult();
+                }
+            }, 900);
+        }
+
+        function getPredikat(nilai) {
+            if (nilai >= 90) return "Master Bahasa Inggris 🏆";
+            if (nilai >= 70) return "Calon Bule Fasih 🔥";
+            if (nilai >= 50) return "Pejuang Kosakata 💪";
+            return "Pemula Semangat 🌱";
+        }
+
+        function showResult() {
+            document.getElementById('quiz-box').style.display = 'none';
+            document.getElementById('result-box').style.display = 'block';
+            document.getElementById('final-score').innerText = score;
+            document.getElementById('score-title').innerText = getPredikat(score);
+            document.getElementById('share-collapse-box').style.display = 'none';
+            playSound('finish');
+        }
+
+function toggleShareBox() {
+var box = document.getElementById('share-collapse-box');
+if (box.style.display === 'none') {
+box.style.display = 'block';
+document.getElementById('player-name').focus();
+} else {
+box.style.display = 'none';
+}
+}
+function bagikanSkor() {
+var namaInput = document.getElementById('player-name').value.trim();
+var namaPemain = namaInput ? namaInput : "Peserta Kuis";
+var labels = { easy: "Level 1: Mudah", medium: "Level 2: Sedang", hard: "Level 3: Sulit" };
+var namaLevel = labels[currentLevel];
+var predikat = getPredikat(score);
+var canvas = document.createElement('canvas');
+canvas.width = 800;
+canvas.height = 800;
+var ctx = canvas.getContext('2d');
+// Latar belakang kartu skor tema Game Cerah (Biru Elektrik -> Ungu)
+var grad = ctx.createLinearGradient(0, 0, 800, 800);
+grad.addColorStop(0, '#3b82f6');
+grad.addColorStop(1, '#8b5cf6');
+ctx.fillStyle = grad;
+ctx.fillRect(0, 0, 800, 800);
+// Efek bayangan 3D di bawah bingkai kartu putih
+ctx.fillStyle = '#cbd5e1';
+ctx.beginPath();
+ctx.roundRect(60, 72, 680, 680, 32);
+ctx.fill();
+// Bingkai kartu putih di tengah
+ctx.fillStyle = '#ffffff';
+ctx.beginPath();
+ctx.roundRect(60, 60, 680, 680, 32);
+ctx.fill();
+// Judul Brand di Atas
+ctx.fillStyle = '#3b82f6';
+ctx.font = 'bold 34px sans-serif';
+ctx.textAlign = 'center';
+ctx.fillText('🎮 KuisInggris.id', 400, 145);
+// Badge Level
+ctx.fillStyle = '#fefce8';
+ctx.beginPath();
+ctx.roundRect(240, 175, 320, 44, 14);
+ctx.fill();
+ctx.fillStyle = '#b45309';
+ctx.font = 'bold 22px sans-serif';
+ctx.fillText(namaLevel, 400, 204);
+// Nama Pengguna
+ctx.fillStyle = '#64748b';
+ctx.font = '24px sans-serif';
+ctx.fillText('Sertifikat Skor Untuk:', 400, 285);
+ctx.fillStyle = '#0f172a';
+ctx.font = 'bold 42px sans-serif';
+ctx.fillText(namaPemain, 400, 340);
+// Angka Skor Besar
+ctx.fillStyle = '#3b82f6';
+ctx.font = 'bold 150px sans-serif';
+ctx.fillText(score, 400, 505);
+// Predikat
+ctx.fillStyle = '#16a34a';
+ctx.font = 'bold 30px sans-serif';
+ctx.fillText(predikat, 400, 565);
+// Alamat Website di Bawah
+ctx.fillStyle = '#f1f5f9';
+ctx.fillRect(60, 635, 680, 75);
+ctx.fillStyle = '#334155';
+ctx.font = 'bold 24px sans-serif';
+ctx.fillText('Ayo tantang skormu di: KuisInggris-id.github.io', 400, 680);
+canvas.toBlob(function(blob) {
+var file = new File([blob], 'skor-kuisinggris.png', { type: 'image/png' });
+var teksShare = 'Saya dapat skor ' + score + ' (' + predikat + ') di ' + namaLevel + '! Berani kalahkan skor saya?\n\nMain gratis di:\ngithub.io';
+if (navigator.canShare && navigator.canShare({ files: [file] })) {
+navigator.share({
+title: 'Skor KuisInggris.id',
+text: teksShare,
+files: [file]
+}).catch(function(err) { console.log(err); });
+} else {
+var ua = (navigator.userAgent || "").toLowerCase();
+var isTwitter = ua.includes('twitter');
+if (isTwitter) {
+alert('Browser aplikasi X tidak mendukung unduhan gambar. Ketuk ikon titik tiga (⋮) di bawah layar lalu pilih "Buka di Browser / Chrome" untuk mengunduh kartu skor.');
+} else {
+var link = document.createElement('a');
+link.download = 'skor-kuisinggris.png';
+link.href = canvas.toDataURL('image/png');
+link.click();
+alert('Kartu skor berhasil diunduh! Silakan bagikan gambar tersebut ke WhatsApp atau Instagram.');
+}
+}
+}, 'image/png');
+}
+function goHome() {
+document.getElementById('quiz-box').style.display = 'none';
+document.getElementById('result-box').style.display = 'none';
+document.getElementById('home-screen').style.display = 'block';
+document.getElementById('share-collapse-box').style.display = 'none';
+}
+
+    </script>
+</body>
+</html>

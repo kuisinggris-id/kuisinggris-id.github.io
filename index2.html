@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <script async src="https://googletagmanager.com"></script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57XT39KR"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -15,15 +15,16 @@
     <meta http-equiv="Expires" content="0">
     <title>KuisInggris.id - Kuis & Materi Bahasa Inggris Interaktif</title>
     <meta name="description" content="Belajar Bahasa Inggris interaktif lewat kuis kosakata dan tata bahasa mulai dari Level Mudah hingga Sulit.">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
 
-    <!-- Font Nunito yang tebal, bulat, dan bergaya game edukasi -->
-    <link href="https://googleapis.com" rel="stylesheet">
-
+    <!-- URL Google Fonts lengkap & pemanggil style.css -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div id="header-container"></div>
+    <!-- Wadah Header Otomatis dari layout.js -->
+    <div id="header-container"></div>
 
     <main>
         <!-- 1. Tampilan Awal: Pilihan Level -->
@@ -51,11 +52,26 @@
                 </div>
 
                 <!-- Level 3 -->
-                 <div class="level-card hard" onclick="startQuiz('hard')">
+                <div class="level-card hard" onclick="startQuiz('hard')">
                     <span class="badge bg-hard">LEVEL 3</span>
                     <h2>Sulit (Advanced)</h2>
                     <p>Tenses, phrasal verbs, sinonim, dan kalimat pengandaian.</p>
                     <button class="btn-play bg-hard">Mulai Level 3 🏆</button>
+                </div>
+            </div>
+
+            <!-- Bagian Artikel Pendukung SEO & AdSense -->
+            <div class="seo-preview">
+                <h3>Bacaan & Materi Terbaru 📚</h3>
+                <div class="article-grid">
+                    <a href="materi.html#tenses" class="article-item">
+                        <h4>Panduan Lengkap 16 Tenses Bahasa Inggris</h4>
+                        <p>Pahami rumus dan contoh kalimat tenses dengan cara paling sederhana untuk pemula.</p>
+                    </a>
+                    <a href="materi.html#kosakata" class="article-item">
+                        <h4>500 Kosakata Bahasa Inggris Sehari-hari</h4>
+                        <p>Daftar kata kerja dan kata benda yang paling sering dipakai dalam percakapan.</p>
+                    </a>
                 </div>
             </div>
         </section>
@@ -89,11 +105,11 @@
                 <button type="button" class="btn-play bg-easy" style="font-size: 0.92rem; padding: 0.7rem;" onclick="bagikanSkor()">Buat & Kirim Gambar 🚀</button>
             </div>
         </section>
-
     </main>
-<div id="footer-container"></div>
 
-   
+    <!-- Wadah Footer Otomatis dari layout.js -->
+    <div id="footer-container"></div>
+
     <script src="data/easy.js"></script>
     <script src="data/medium.js"></script>
     <script src="data/hard.js"></script>
@@ -161,99 +177,92 @@
                 playTone(523.25, 'triangle', now, 0.14);
                 playTone(523.25, 'triangle', now + 0.14, 0.14);
                 playTone(523.25, 'triangle', now + 0.28, 0.14);
-                playTone(659.25, 'triangle', now + 0.42, 0.22);
-                playTone(587.33, 'triangle', now + 0.64, 0.18);
-                playTone(659.25, 'triangle', now + 0.82, 0.18);
-                playTone(783.99, 'triangle', now + 1.00, 0.65);
-                playTone(1046.50, 'sine', now + 1.00, 0.75);
-                playTone(659.25, 'sine', now + 1.00, 0.65);
-            }
-        }
-
-        function acakDanAmbilSoal(bankSoal, jumlah) {
-            var salinan = bankSoal.slice();
-            for (var i = salinan.length - 1; i > 0; i--) {
-                var j = Math.floor(Math.random() * (i + 1));
-                var temp = salinan[i];
-                salinan[i] = salinan[j];
-                salinan[j] = temp;
-            }
-            return salinan.slice(0, jumlah);
-        }
-
-        function startQuiz(level) {
-            initAudio();
-            currentLevel = level;
-            activeQuestions = acakDanAmbilSoal(quizData[level], 10);
-            currentIndex = 0;
-            score = 0;
-            var labels = { easy: "Level 1: Mudah", medium: "Level 2: Sedang", hard: "Level 3: Sulit" };
-            document.getElementById('level-label').innerText = labels[level];
-            document.getElementById('home-screen').style.display = 'none';
-            document.getElementById('result-box').style.display = 'none';
-            document.getElementById('quiz-box').style.display = 'block';
-            loadQuestion();
-        }
-
-        function loadQuestion() {
-            canAnswer = true;
-            var currentQ = activeQuestions[currentIndex];
-            document.getElementById('progress-text').innerText = "Soal " + (currentIndex + 1) + "/" + activeQuestions.length;
-            document.getElementById('question-text').innerText = currentQ.q;
-            var optionsList = document.getElementById('options-list');
-            optionsList.innerHTML = '';
-            for (var i = 0; i < currentQ.options.length; i++) {
-                (function(idx) {
-                    var btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'option-btn';
-                    btn.innerText = currentQ.options[idx];
-                    btn.onclick = function() { checkAnswer(idx, btn); };
-                    optionsList.appendChild(btn);
-                })(i);
-            }
-        }
-
-        function checkAnswer(selectedIndex, btnElement) {
-            if (!canAnswer) return;
-            canAnswer = false;
-            var correctIndex = activeQuestions[currentIndex].answer;
-            var allBtns = document.querySelectorAll('.option-btn');
-            if (selectedIndex === correctIndex) {
-                btnElement.classList.add('correct');
-                score += 10;
-                playSound('correct');
-            } else {
-                btnElement.classList.add('wrong');
-                allBtns[correctIndex].classList.add('correct');
-                playSound('wrong');
-            }
-            setTimeout(function() {
-                currentIndex++;
-                if (currentIndex < activeQuestions.length) {
-                    loadQuestion();
-                } else {
-                    showResult();
-                }
-            }, 900);
-        }
-
-        function getPredikat(nilai) {
-            if (nilai >= 90) return "Master Bahasa Inggris 🏆";
-            if (nilai >= 70) return "Calon Bule Fasih 🔥";
-            if (nilai >= 50) return "Pejuang Kosakata 💪";
-            return "Pemula Semangat 🌱";
-        }
-
-        function showResult() {
-            document.getElementById('quiz-box').style.display = 'none';
-            document.getElementById('result-box').style.display = 'block';
-            document.getElementById('final-score').innerText = score;
-            document.getElementById('score-title').innerText = getPredikat(score);
-            document.getElementById('share-collapse-box').style.display = 'none';
-            playSound('finish');
-        }
-
+playTone(659.25, 'triangle', now + 0.42, 0.22);
+playTone(587.33, 'triangle', now + 0.64, 0.18);
+playTone(659.25, 'triangle', now + 0.82, 0.18);
+playTone(783.99, 'triangle', now + 1.00, 0.65);
+playTone(1046.50, 'sine', now + 1.00, 0.75);
+playTone(659.25, 'sine', now + 1.00, 0.65);
+}
+}
+function acakDanAmbilSoal(bankSoal, jumlah) {
+var salinan = bankSoal.slice();
+for (var i = salinan.length - 1; i > 0; i--) {
+var j = Math.floor(Math.random() * (i + 1));
+var temp = salinan[i];
+salinan[i] = salinan[j];
+salinan[j] = temp;
+}
+return salinan.slice(0, jumlah);
+}
+function startQuiz(level) {
+initAudio();
+currentLevel = level;
+activeQuestions = acakDanAmbilSoal(quizData[level], 10);
+currentIndex = 0;
+score = 0;
+var labels = { easy: "Level 1: Mudah", medium: "Level 2: Sedang", hard: "Level 3: Sulit" };
+document.getElementById('level-label').innerText = labels[level];
+document.getElementById('home-screen').style.display = 'none';
+document.getElementById('result-box').style.display = 'none';
+document.getElementById('quiz-box').style.display = 'block';
+loadQuestion();
+}
+function loadQuestion() {
+canAnswer = true;
+var currentQ = activeQuestions[currentIndex];
+document.getElementById('progress-text').innerText = "Soal " + (currentIndex + 1) + "/" + activeQuestions.length;
+document.getElementById('question-text').innerText = currentQ.q;
+var optionsList = document.getElementById('options-list');
+optionsList.innerHTML = '';
+for (var i = 0; i < currentQ.options.length; i++) {
+(function(idx) {
+var btn = document.createElement('button');
+btn.type = 'button';
+btn.className = 'option-btn';
+btn.innerText = currentQ.options[idx];
+btn.onclick = function() { checkAnswer(idx, btn); };
+optionsList.appendChild(btn);
+})(i);
+}
+}
+function checkAnswer(selectedIndex, btnElement) {
+if (!canAnswer) return;
+canAnswer = false;
+var correctIndex = activeQuestions[currentIndex].answer;
+var allBtns = document.querySelectorAll('.option-btn');
+if (selectedIndex === correctIndex) {
+btnElement.classList.add('correct');
+score += 10;
+playSound('correct');
+} else {
+btnElement.classList.add('wrong');
+allBtns[correctIndex].classList.add('correct');
+playSound('wrong');
+}
+setTimeout(function() {
+currentIndex++;
+if (currentIndex < activeQuestions.length) {
+loadQuestion();
+} else {
+showResult();
+}
+}, 900);
+}
+function getPredikat(nilai) {
+if (nilai >= 90) return "Master Bahasa Inggris 🏆";
+if (nilai >= 70) return "Calon Bule Fasih 🔥";
+if (nilai >= 50) return "Pejuang Kosakata 💪";
+return "Pemula Semangat 🌱";
+}
+function showResult() {
+document.getElementById('quiz-box').style.display = 'none';
+document.getElementById('result-box').style.display = 'block';
+document.getElementById('final-score').innerText = score;
+document.getElementById('score-title').innerText = getPredikat(score);
+document.getElementById('share-collapse-box').style.display = 'none';
+playSound('finish');
+}
 function toggleShareBox() {
 var box = document.getElementById('share-collapse-box');
 if (box.style.display === 'none') {
@@ -273,28 +282,23 @@ var canvas = document.createElement('canvas');
 canvas.width = 800;
 canvas.height = 800;
 var ctx = canvas.getContext('2d');
-// Latar belakang kartu skor tema Game Cerah (Biru Elektrik -> Ungu)
 var grad = ctx.createLinearGradient(0, 0, 800, 800);
 grad.addColorStop(0, '#3b82f6');
 grad.addColorStop(1, '#8b5cf6');
 ctx.fillStyle = grad;
 ctx.fillRect(0, 0, 800, 800);
-// Efek bayangan 3D di bawah bingkai kartu putih
 ctx.fillStyle = '#cbd5e1';
 ctx.beginPath();
 ctx.roundRect(60, 72, 680, 680, 32);
 ctx.fill();
-// Bingkai kartu putih di tengah
 ctx.fillStyle = '#ffffff';
 ctx.beginPath();
 ctx.roundRect(60, 60, 680, 680, 32);
 ctx.fill();
-// Judul Brand di Atas
 ctx.fillStyle = '#3b82f6';
 ctx.font = 'bold 34px sans-serif';
 ctx.textAlign = 'center';
 ctx.fillText('🎮 KuisInggris.id', 400, 145);
-// Badge Level
 ctx.fillStyle = '#fefce8';
 ctx.beginPath();
 ctx.roundRect(240, 175, 320, 44, 14);
@@ -302,22 +306,18 @@ ctx.fill();
 ctx.fillStyle = '#b45309';
 ctx.font = 'bold 22px sans-serif';
 ctx.fillText(namaLevel, 400, 204);
-// Nama Pengguna
 ctx.fillStyle = '#64748b';
 ctx.font = '24px sans-serif';
 ctx.fillText('Sertifikat Skor Untuk:', 400, 285);
 ctx.fillStyle = '#0f172a';
 ctx.font = 'bold 42px sans-serif';
 ctx.fillText(namaPemain, 400, 340);
-// Angka Skor Besar
 ctx.fillStyle = '#3b82f6';
 ctx.font = 'bold 150px sans-serif';
 ctx.fillText(score, 400, 505);
-// Predikat
 ctx.fillStyle = '#16a34a';
 ctx.font = 'bold 30px sans-serif';
 ctx.fillText(predikat, 400, 565);
-// Alamat Website di Bawah
 ctx.fillStyle = '#f1f5f9';
 ctx.fillRect(60, 635, 680, 75);
 ctx.fillStyle = '#334155';
@@ -353,10 +353,6 @@ document.getElementById('result-box').style.display = 'none';
 document.getElementById('home-screen').style.display = 'block';
 document.getElementById('share-collapse-box').style.display = 'none';
 }
-
     </script>
-
-    <script src="layout.js"></script>
-
 </body>
 </html>
